@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Поесть бы</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Tahoma, Geneva, sans-serif;
+            background: #faf8f5;
+            color: #2c2c2c;
+        }
+
+        /* Шапка */
+        .header {
+            background: #5a3e2b;
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .header p {
+            margin: 5px 0 0;
+            font-size: 14px;
+            color: #e6ccb3;
+        }
+
+        /* Меню навигации */
+        .nav {
+            background: #4a3222;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            margin: 0 5px;
+            display: inline-block;
+        }
+
+        .nav a:hover {
+            background: #7a5a44;
+            border-radius: 5px;
+        }
+
+        /* Главный блок */
+        .hero {
+            background: #e6ccb3;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 32px;
+            margin: 0 0 15px;
+            color: #3e2a1f;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin: 0 0 20px;
+        }
+
+        .btn {
+            background: #5a3e2b;
+            color: white;
+            padding: 10px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: #3e2a1f;
+        }
+
+        /* Секции */
+        .section {
+            padding: 40px 20px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .section h3 {
+            text-align: center;
+            font-size: 26px;
+            margin-bottom: 30px;
+            color: #5a3e2b;
+        }
+
+        /* Карточки меню */
+        .menu-items {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            width: 220px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .card h4 {
+            color: #5a3e2b;
+            margin: 0 0 10px;
+            font-size: 18px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .price {
+            font-weight: bold;
+            color: #5a3e2b;
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+        /* Форма */
+        .form-box {
+            max-width: 450px;
+            margin: 0 auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .error {
+            color: #c0392b;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .success {
+            background: #27ae60;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            margin-top: 15px;
+            display: none;
+        }
+
+        /* Контакты */
+        .contacts {
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        /* Подвал */
+        .footer {
+            background: #5a3e2b;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 12px;
+        }
+
+        /* Адаптив */
+        @media (max-width: 700px) {
+            .hero h2 {
+                font-size: 24px;
+            }
+            
+            .hero p {
+                font-size: 14px;
+            }
+            
+            .card {
+                width: 100%;
+                max-width: 280px;
+            }
+            
+            .section h3 {
+                font-size: 22px;
+            }
+            
+            .form-box {
+                margin: 0 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 22px;
+            }
+            
+            .nav a {
+                padding: 6px 10px;
+                font-size: 14px;
+            }
+            
+            .hero {
+                padding: 30px 15px;
+            }
+            
+            .hero h2 {
+                font-size: 20px;
+            }
+            
+            .btn {
+                padding: 8px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Поесть бы</h1>
+    <p>Домашняя кухня</p>
+</div>
+
+<div class="nav">
+    <a href="#about">О нас</a>
+    <a href="#menu">Меню</a>
+    <a href="#booking">Бронь</a>
+    <a href="#contacts">Контакты</a>
+</div>
+
+<div class="hero">
+    <h2>Добро пожаловать</h2>
+    <p>Вкусно, как дома</p>
+    <a href="#booking" class="btn">Забронировать</a>
+</div>
+
+<div class="section" id="about">
+    <h3>О нас</h3>
+    <p style="text-align: center; max-width: 700px; margin: 0 auto;">Кафе работает с 2018 года. Готовим из свежих продуктов. У нас уютно и недорого.</p>
+</div>
+
+<div class="section" id="menu">
+    <h3>Меню</h3>
+    <div class="menu-items">
+        <div class="card">
+            <h4>Цезарь</h4>
+            <p>Курица, сыр, сухарики</p>
+            <div class="price">350 руб</div>
+        </div>
+        <div class="card">
+            <h4>Борщ</h4>
+            <p>Со сметаной и зеленью</p>
+            <div class="price">250 руб</div>
+        </div>
+        <div class="card">
+            <h4>Пельмени</h4>
+            <p>Домашние, с маслом</p>
+            <div class="price">280 руб</div>
+        </div>
+        <div class="card">
+            <h4>Чизкейк</h4>
+            <p>С ягодным соусом</p>
+            <div class="price">180 руб</div>
+        </div>
+    </div>
+</div>
+
+<div class="section" id="booking">
+    <h3>Бронирование</h3>
+    <div class="form-box">
+        <div class="form-group">
+            <label>Ваше имя</label>
+            <input type="text" id="name" placeholder="Иван">
+            <div class="error" id="nameError">Заполните имя</div>
+        </div>
+        <div class="form-group">
+            <label>Телефон</label>
+            <input type="text" id="phone" placeholder="+7 999 123 45 67">
+            <div class="error" id="phoneError">Заполните телефон</div>
+        </div>
+        <div class="form-group">
+            <label>Количество человек</label>
+            <select id="guests">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5+</option>
+            </select>
+        </div>
+        <button class="btn" onclick="sendBooking()" style="width: 100%;">Забронировать</button>
+        <div class="success" id="successMsg">Готово! Мы вам перезвоним.</div>
+    </div>
+</div>
+
+<div class="section" id="contacts">
+    <h3>Контакты</h3>
+    <div class="contacts">
+        <p>Москва, ул. Центральная 15</p>
+        <p>+7 (495) 123-45-67</p>
+        <p>Ежедневно с 10 до 22</p>
+    </div>
+</div>
+
+<div class="footer">
+    <p>Кафе "Поесть бы" 2024</p>
+</div>
+
+<script>
+    function sendBooking() {
+        document.getElementById("nameError").style.display = "none";
+        document.getElementById("phoneError").style.display = "none";
+        document.getElementById("successMsg").style.display = "none";
+        
+        let ok = true;
+        
+        let name = document.getElementById("name").value;
+        if (name === "" || name.trim() === "") {
+            document.getElementById("nameError").style.display = "block";
+            ok = false;
+        }
+        
+        let phone = document.getElementById("phone").value;
+        if (phone === "" || phone.trim() === "") {
+            document.getElementById("phoneError").style.display = "block";
+            ok = false;
+        }
+        
+        if (ok) {
+            document.getElementById("successMsg").style.display = "block";
+            document.getElementById("name").value = "";
+            document.getElementById("phone").value = "";
+        }
+    }
+</script>
+
+</body>
+</html>
